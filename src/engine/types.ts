@@ -86,6 +86,8 @@ export interface MunicipiosJSON {
     tam_hog: number[];
     meta_pvb: number[];
     meta_imputada: number[];
+    /** 1 = meta demostrativa (la entidad aún no tiene metas oficiales importadas). */
+    meta_demo?: number[];
     imputado_coneval: number[];
     f_cv: number[];
     f_sbv: number[];
@@ -132,7 +134,7 @@ export interface MetadataJSON {
   titulo: string;
   generado: string;
   is_synthetic_demo: boolean;
-  fuentes_estado: Record<string, 'oficial' | 'demo'>;
+  fuentes_estado: Record<string, 'oficial' | 'parcial' | 'demo'>;
   anio_base_coneval: number;
   anio_enigh: number;
   pvb: {
@@ -144,6 +146,8 @@ export interface MetadataJSON {
     municipios_meta_imputada: number;
     cvegeo_no_empatados: string[];
     metas_estatales_publicadas: Record<string, number> | null;
+    entidades_oficiales?: string[];
+    meta_oficial_total?: number;
   };
   cobertura: { municipios: number; municipios_coneval_imputados: string[] };
   entidades: Record<string, string>;
@@ -195,6 +199,7 @@ export interface Dataset {
   tamHog: Float64Array;
   metaPvb: Float64Array;
   metaImputada: Uint8Array;
+  metaDemo: Uint8Array;
   /** Indicadores base (proporciones). */
   base: Record<Indicador, Float64Array>;
   pctIndigena: Float64Array;

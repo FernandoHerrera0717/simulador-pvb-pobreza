@@ -23,3 +23,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Configuración local de Claude Code (launch.json con rutas de Windows)
+.claude/

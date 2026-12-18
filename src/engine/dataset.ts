@@ -94,6 +94,7 @@ export function construirDataset(
     tamHog: f64(c.tam_hog),
     metaPvb: f64(c.meta_pvb),
     metaImputada: Uint8Array.from(c.meta_imputada),
+    metaDemo: c.meta_demo ? Uint8Array.from(c.meta_demo) : new Uint8Array(n),
     base,
     pctIndigena: f64(c.pct_indigena),
     pctDiscapacidad: f64(c.pct_discapacidad),

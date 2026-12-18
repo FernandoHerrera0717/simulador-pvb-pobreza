@@ -1,24 +1,28 @@
 {
   "titulo": "Simulador de Impacto del PVB en la Pobreza Multidimensional Municipal",
-  "generado": "2026-12-18T05:19:37+00:00",
+  "generado": "2026-12-18T05:42:33+00:00",
   "is_synthetic_demo": true,
   "fuentes_estado": {
     "coneval": "oficial",
     "enigh": "oficial",
     "censo": "oficial",
-    "pvb": "demo"
+    "pvb": "parcial"
   },
   "anio_base_coneval": 2020,
   "anio_enigh": 2020,
   "pvb": {
-    "fecha_corte": null,
-    "fuente_url": null,
+    "fecha_corte": "2026-12-01",
+    "fuente_url": "https://portalmx.infonavit.org.mx/wps/portal/constructora/infonavit/constructora_home/!ut/p/z1/jZBBC4JAEIV_jVdnVFiXblaE1UWM0OYSGrYu6K6sW_79pDp0qKV3m8f35sEDghJIVXcpKiu1qrr5PhE7s-0aA77CMMVwgyxb7_kyzVNMYyieAP5QgkD_5B0Aud8XQM6KQ-QEgjxmb8BRsgMSna5feySqjrgAMs21MY3xb2a2W2uHceGhh9M0-bVUwr_o3sNvgVaPFspPDob-WKLM-oKPyQOp1p9R/dz/d5/L2dBISEvZ0FBIS9nQSEh/#parentHorizontalTab1",
     "definicion": "Viviendas faltantes por contratar para llegar a la meta (desglose municipal Infonavit)",
-    "meta_total": 633302,
-    "municipios_con_meta": 330,
-    "municipios_meta_imputada": 0,
+    "meta_total": 651592,
+    "municipios_con_meta": 334,
+    "municipios_meta_imputada": 9,
     "cvegeo_no_empatados": [],
-    "metas_estatales_publicadas": null
+    "metas_estatales_publicadas": null,
+    "entidades_oficiales": [
+      "21"
+    ],
+    "meta_oficial_total": 38658
   },
   "cobertura": {
     "municipios": 2469,
@@ -65,7 +69,7 @@
   "fuentes": [
     {
       "nombre": "Infonavit · Programa de Vivienda para el Bienestar (metas municipales)",
-      "url": null
+      "url": "https://portalmx.infonavit.org.mx/wps/portal/constructora/infonavit/constructora_home/!ut/p/z1/jZBBC4JAEIV_jVdnVFiXblaE1UWM0OYSGrYu6K6sW_79pDp0qKV3m8f35sEDghJIVXcpKiu1qrr5PhE7s-0aA77CMMVwgyxb7_kyzVNMYyieAP5QgkD_5B0Aud8XQM6KQ-QEgjxmb8BRsgMSna5feySqjrgAMs21MY3xb2a2W2uHceGhh9M0-bVUwr_o3sNvgVaPFspPDob-WKLM-oKPyQOp1p9R/dz/d5/L2dBISEvZ0FBIS9nQSEh/#parentHorizontalTab1"
     },
     {
       "nombre": "CONEVAL · Pobreza municipal 2020",

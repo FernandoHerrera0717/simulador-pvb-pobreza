@@ -497,15 +497,22 @@ def main() -> int:
 
     # --- PVB
     pvb_info = {}
+    ent_oficiales: list[str] = []
     if PVB_CSV.exists():
         pvb = pd.read_csv(PVB_CSV, dtype={"cvegeo": str})
-        pvb_info = {"fecha_corte": str(pvb.fecha_corte.iloc[0]) if len(pvb) else None,
+        pvb_info = {"fecha_corte": str(pvb.fecha_corte.max()) if len(pvb) else None,
                     "fuente_url": str(pvb.fuente_url.iloc[0]) if len(pvb) else None}
-        fuentes["pvb"] = "oficial"
-    else:
-        log("⚠ Falta data/raw/pvb_municipios.csv: se generan metas PVB DEMOSTRATIVAS.")
-        pvb = pvb_sintetico(mun, rng)
-        fuentes["pvb"] = "demo"
+        ent_oficiales = sorted(set(pvb.cvegeo.str[:2]))
+    # Cobertura parcial: las entidades sin metas oficiales importadas reciben metas DEMOSTRATIVAS.
+    faltan = sorted(set(mun.cve_ent) - set(ent_oficiales))
+    if faltan:
+        log(f"⚠ Sin metas oficiales para {len(faltan)} entidades: se usan metas PVB DEMOSTRATIVAS en ellas.")
+        demo = pvb_sintetico(mun, rng)
+        demo = demo[demo.cvegeo.str[:2].isin(faltan)]
+        pvb = pd.concat([pvb[["cvegeo", "meta_viviendas", "meta_imputada"]], demo], ignore_index=True) \
+            if ent_oficiales else demo
+    fuentes["pvb"] = "oficial" if not faltan else ("parcial" if ent_oficiales else "demo")
+    pvb["meta_imputada"] = pvb.meta_imputada.astype(str).str.lower().isin(["true", "1"])
     pvb = pvb.groupby("cvegeo", as_index=False).agg(meta_viviendas=("meta_viviendas", "sum"),
                                                     meta_imputada=("meta_imputada", "any"))
     mun = mun.merge(pvb, on="cvegeo", how="left")
@@ -526,6 +533,7 @@ def main() -> int:
                                     *CARENCIAS, "plpi", "plpe", "tres_mas", "al_menos_1", "car_prom_pobreza",
                                     "pct_indigena", "pct_discapacidad", "pct_jefa"]},
         "meta_pvb": mun.meta_viviendas.tolist(), "meta_imputada": mun.meta_imputada.astype(int).tolist(),
+        "meta_demo": (~mun.cve_ent.isin(ent_oficiales)).astype(int).tolist(),
         "imputado_coneval": mun.imputado.astype(int).tolist(),
         "f_cv": r5(f_cv), "f_sbv": r5(f_sbv), "f_salud": r5(f_salud),
         "matriz": [r5(row) for row in M],
@@ -554,7 +562,7 @@ def main() -> int:
     meta = {
         "titulo": "Simulador de Impacto del PVB en la Pobreza Multidimensional Municipal",
         "generado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "is_synthetic_demo": any(v == "demo" for v in fuentes.values()),
+        "is_synthetic_demo": any(v in ("demo", "parcial") for v in fuentes.values()),
         "fuentes_estado": fuentes,
         "anio_base_coneval": 2020, "anio_enigh": 2020,
         "pvb": {
@@ -563,6 +571,8 @@ def main() -> int:
             "meta_total": int(mun.meta_viviendas.sum()), "municipios_con_meta": con_meta,
             "municipios_meta_imputada": int(mun.meta_imputada.sum()),
             "cvegeo_no_empatados": no_empatados, "metas_estatales_publicadas": est_pvb,
+            "entidades_oficiales": ent_oficiales,
+            "meta_oficial_total": int(mun.loc[mun.cve_ent.isin(ent_oficiales), "meta_viviendas"].sum()),
         },
         "cobertura": {"municipios": len(mun), "municipios_coneval_imputados": mun.loc[mun.imputado, "cvegeo"].tolist()},
         "entidades": entidades,

@@ -33,3 +33,26 @@ table,
 .num {
   font-variant-numeric: tabular-nums;
 }
+
+/* Tooltip del mapa */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+}
+.leaflet-tooltip.pvb-tooltip {
+  padding: 8px 10px;
+  border: 1px solid #e2e2df;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+  color: var(--color-ink);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  min-width: 190px;
+}
+.pvb-tooltip .tt-t { font-weight: 600; font-size: 12.5px; }
+.pvb-tooltip .tt-s { color: #6b6d70; margin-bottom: 4px; }
+.pvb-tooltip table { width: 100%; border-collapse: collapse; }
+.pvb-tooltip td { padding: 1px 0; }
+.pvb-tooltip td.n { text-align: right; padding-left: 10px; }
+.pvb-tooltip tr.h td { color: #98989a; font-size: 10.5px; }
+.pvb-tooltip .tt-f { margin-top: 4px; padding-top: 4px; border-top: 1px solid #eee; color: var(--color-verde); }

@@ -96,6 +96,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("entradas", nargs="+", type=Path, help="Archivos .xlsx/.csv o carpetas")
     ap.add_argument("--fecha-corte", help="AAAA-MM-DD (por defecto: el MMYYYY del nombre o hoy)")
+    ap.add_argument("--reemplazar", action="store_true",
+                    help="Descarta las metas ya importadas (por defecto se acumulan por entidad: "
+                         "las entidades del nuevo insumo sustituyen a las anteriores y el resto se conserva)")
     args = ap.parse_args()
 
     archivos: list[Path] = []
@@ -147,6 +150,14 @@ def main() -> int:
                     unidad_infonavit=("unidad_infonavit", lambda s: "|".join(sorted({str(x) for x in s if str(x)})))))
     cols = ["cvegeo", "entidad", "municipio", "meta_viviendas", "fecha_corte", "fuente_url",
             "meta_imputada", "unidad_infonavit"]
+    if PVB_CSV.exists() and not args.reemplazar:
+        previo = pd.read_csv(PVB_CSV, dtype={"cvegeo": str})
+        nuevas = set(final.cvegeo.str[:2])
+        conservar = previo[~previo.cvegeo.str[:2].isin(nuevas)]
+        if len(conservar):
+            print(f"· Se conservan {conservar.cvegeo.str[:2].nunique()} entidades importadas antes "
+                  f"({len(conservar)} municipios)")
+        final = pd.concat([conservar[cols], final[cols]], ignore_index=True)
     final[cols].sort_values("cvegeo").to_csv(PVB_CSV, index=False, encoding="utf-8")
     print(f"\nEscrito {PVB_CSV} · {len(final)} municipios · meta total {int(final.meta_viviendas.sum()):,}")
     print(f"Entidades cubiertas: {final.cvegeo.str[:2].nunique()} de 32")
