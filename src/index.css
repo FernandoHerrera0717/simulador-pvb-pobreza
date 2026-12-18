@@ -1,4 +1,8 @@
-@import 'tailwindcss';
+/* source(none): Tailwind solo escanea src/ e index.html (no los JSON/TopoJSON de public/data,
+   que son archivos de varios MB en una sola línea y vuelven lentísima la detección de clases). */
+@import 'tailwindcss' source(none);
+@source '../src';
+@source '../index.html';
 
 /* Paleta institucional (Pantone) como tokens de Tailwind v4:
    genera utilidades bg-ink, text-guinda, border-gray, etc. */
