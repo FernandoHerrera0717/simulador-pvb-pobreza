@@ -9,7 +9,19 @@ export default defineConfig({
   base: '/simulador-pvb-pobreza/',
   plugins: [react(), tailwindcss()],
   build: {
-    chunkSizeWarningLimit: 1200,
+    chunkSizeWarningLimit: 700,
+    rolldownOptions: {
+      output: {
+        // Librerías grandes en archivos propios: se cachean entre despliegues y cargan en paralelo.
+        codeSplitting: {
+          groups: [
+            { name: 'echarts', test: /node_modules[\\/](echarts|zrender)/ },
+            { name: 'leaflet', test: /node_modules[\\/](leaflet|topojson-client)/ },
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+          ],
+        },
+      },
+    },
   },
   test: {
     environment: 'node',

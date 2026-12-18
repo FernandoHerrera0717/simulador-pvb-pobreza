@@ -2,3 +2,4 @@
 # (CONEVAL 2020 y el Marco Geoestadístico 2020 tienen 2,469 municipios).
 # Agrega filas si scrape_pvb.py / import_pvb_manual.py reporta claves sin empate.
 cvegeo_nuevo,cvegeo_2020,nombre_nuevo,nota
+24059,24028,Villa de Pozos,"Creado en 2024 a partir de San Luis Potosí (24028); en 2020 su población estaba en ese municipio"

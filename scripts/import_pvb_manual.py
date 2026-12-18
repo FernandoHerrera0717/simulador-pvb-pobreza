@@ -52,6 +52,16 @@ def _leer(path: Path) -> pd.DataFrame:
     return df.dropna(how="all")
 
 
+def _fecha_de_nombre(stem: str) -> str | None:
+    """Fecha de corte a partir del nombre: AAAAMM (pvb_unidades_202612) o MMAAAA (meta_viviendas_122026)."""
+    for m in re.finditer(r"(?<!\d)(\d{6})(?!\d)", stem):
+        d = m.group(1)
+        for anio, mes in ((d[:4], d[4:]), (d[2:], d[:2])):
+            if 2020 <= int(anio) <= 2040 and 1 <= int(mes) <= 12:
+                return date(int(anio), int(mes), 1).isoformat()
+    return None
+
+
 def _entidad_a_clave(nombre: str, catalogo: pd.DataFrame) -> str:
     ents = {norm_nombre_laxo(n): c for n, c in zip(catalogo.entidad, catalogo.cve_ent)}
     ents.update({"MEXICO": "15", "ESTADOMEXICO": "15", "CIUDADMEXICO": "09", "CDMX": "09",
@@ -109,10 +119,8 @@ def main() -> int:
         print("No se encontraron archivos .xlsx/.csv")
         return 1
 
-    fecha = args.fecha_corte
-    if not fecha:
-        m = next((re.search(r"(\d{2})(\d{4})", p.stem) for p in archivos if re.search(r"(\d{2})(\d{4})", p.stem)), None)
-        fecha = date(int(m.group(2)), int(m.group(1)), 1).isoformat() if m else date.today().isoformat()
+    fecha = args.fecha_corte or next(filter(None, (_fecha_de_nombre(p.stem) for p in archivos)),
+                                     date.today().isoformat())
 
     catalogo = cargar_catalogo()
     unidades, normalizados = [], []
@@ -150,6 +158,18 @@ def main() -> int:
                     unidad_infonavit=("unidad_infonavit", lambda s: "|".join(sorted({str(x) for x in s if str(x)})))))
     cols = ["cvegeo", "entidad", "municipio", "meta_viviendas", "fecha_corte", "fuente_url",
             "meta_imputada", "unidad_infonavit"]
+    # Descarga nacional (consola, ≥ 30 entidades): las entidades ausentes del portal (p. ej. CDMX)
+    # no tienen metas PVB; se registran con meta 0 oficial en lugar de recibir metas demostrativas.
+    cubiertas = set(final.cvegeo.str[:2])
+    if len(cubiertas) >= 30:
+        faltan = catalogo[~catalogo.cve_ent.isin(cubiertas)]
+        if len(faltan):
+            print(f"· Descarga nacional: {faltan.cve_ent.nunique()} entidades sin metas en el portal "
+                  f"({', '.join(sorted(faltan.entidad.unique()))}) → meta 0")
+            final = pd.concat([final, pd.DataFrame({
+                "cvegeo": faltan.cvegeo, "entidad": faltan.entidad, "municipio": faltan.municipio,
+                "meta_viviendas": 0, "fecha_corte": fecha, "fuente_url": FUENTE,
+                "meta_imputada": False, "unidad_infonavit": ""})], ignore_index=True)
     if PVB_CSV.exists() and not args.reemplazar:
         previo = pd.read_csv(PVB_CSV, dtype={"cvegeo": str})
         nuevas = set(final.cvegeo.str[:2])

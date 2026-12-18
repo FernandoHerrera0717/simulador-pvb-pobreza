@@ -112,12 +112,22 @@ def cargar_catalogo() -> pd.DataFrame:
     return cat
 
 
-def cargar_equivalencias() -> dict[str, str]:
-    """Municipios creados después de 2020 → municipio de origen en el catálogo 2020."""
+def _leer_equivalencias() -> pd.DataFrame:
     if not EQUIVALENCIAS_CSV.exists():
-        return {}
-    eq = pd.read_csv(EQUIVALENCIAS_CSV, dtype=str, comment="#")
+        return pd.DataFrame(columns=["cvegeo_nuevo", "cvegeo_2020", "nombre_nuevo", "nota"])
+    return pd.read_csv(EQUIVALENCIAS_CSV, dtype=str, comment="#")
+
+
+def cargar_equivalencias() -> dict[str, str]:
+    """Municipios creados después de 2020 → municipio de origen en el catálogo 2020 (por clave)."""
+    eq = _leer_equivalencias()
     return dict(zip(eq.cvegeo_nuevo, eq.cvegeo_2020))
+
+
+def cargar_equivalencias_nombre() -> dict[tuple[str, str], str]:
+    """(entidad, nombre laxo del municipio nuevo) → municipio de origen 2020. Para agrupaciones sin clave."""
+    eq = _leer_equivalencias()
+    return {(c[:2], norm_nombre_laxo(n)): o for c, o, n in zip(eq.cvegeo_nuevo, eq.cvegeo_2020, eq.nombre_nuevo)}
 
 
 # ---------------------------------------------------------------------------
@@ -179,6 +189,7 @@ def normalizar_unidades(unidades: pd.DataFrame, fecha_corte: str, fuente_url: st
     nombres = dict(zip(cat.cvegeo, cat.municipio))
     entidades = dict(zip(cat.cve_ent, cat.entidad))
     equivalencias = cargar_equivalencias()
+    equiv_nombre = cargar_equivalencias_nombre()
     emp = Empatador(cat)
 
     filas: list[dict] = []
@@ -211,6 +222,11 @@ def normalizar_unidades(unidades: pd.DataFrame, fecha_corte: str, fuente_url: st
         miembros = []
         for nombre in dividir_agrupacion(u.nombre):
             cg, metodo = emp.empatar(nombre, ent)
+            if cg is None and (ent, norm_nombre_laxo(nombre)) in equiv_nombre:
+                cg, metodo = equiv_nombre[(ent, norm_nombre_laxo(nombre))], "equivalencia"
+                if cg in miembros:  # su población 2020 ya está en el municipio de origen
+                    metodos[metodo] = metodos.get(metodo, 0) + 1
+                    continue
             if cg is None:
                 sin_empate.append(f"{ent} | {clave or '-'} | {nombre} (de agrupación) | meta grupo={meta}")
             else:
