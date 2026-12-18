@@ -1,0 +1,4 @@
+# Municipios creados después del Censo 2020 → municipio de origen en el catálogo 2020
+# (CONEVAL 2020 y el Marco Geoestadístico 2020 tienen 2,469 municipios).
+# Agrega filas si scrape_pvb.py / import_pvb_manual.py reporta claves sin empate.
+cvegeo_nuevo,cvegeo_2020,nombre_nuevo,nota

@@ -15,6 +15,7 @@ data/raw/*
 !data/raw/.gitkeep
 !data/raw/pvb_municipios.csv
 !data/raw/pvb_unidades_raw.csv
+!data/raw/pvb_metas_estatales.csv
 
 # Sistema / editores
 .DS_Store

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.topojson -text
+*.json text eol=lf

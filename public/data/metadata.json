@@ -1,0 +1,91 @@
+{
+  "titulo": "Simulador de Impacto del PVB en la Pobreza Multidimensional Municipal",
+  "generado": "2026-12-18T05:19:37+00:00",
+  "is_synthetic_demo": true,
+  "fuentes_estado": {
+    "coneval": "oficial",
+    "enigh": "oficial",
+    "censo": "oficial",
+    "pvb": "demo"
+  },
+  "anio_base_coneval": 2020,
+  "anio_enigh": 2020,
+  "pvb": {
+    "fecha_corte": null,
+    "fuente_url": null,
+    "definicion": "Viviendas faltantes por contratar para llegar a la meta (desglose municipal Infonavit)",
+    "meta_total": 633302,
+    "municipios_con_meta": 330,
+    "municipios_meta_imputada": 0,
+    "cvegeo_no_empatados": [],
+    "metas_estatales_publicadas": null
+  },
+  "cobertura": {
+    "municipios": 2469,
+    "municipios_coneval_imputados": [
+      "04012",
+      "07125",
+      "29048"
+    ]
+  },
+  "entidades": {
+    "01": "Aguascalientes",
+    "02": "Baja California",
+    "03": "Baja California Sur",
+    "04": "Campeche",
+    "05": "Coahuila de Zaragoza",
+    "06": "Colima",
+    "07": "Chiapas",
+    "08": "Chihuahua",
+    "09": "Ciudad de México",
+    "10": "Durango",
+    "11": "Guanajuato",
+    "12": "Guerrero",
+    "13": "Hidalgo",
+    "14": "Jalisco",
+    "15": "México",
+    "16": "Michoacán de Ocampo",
+    "17": "Morelos",
+    "18": "Nayarit",
+    "19": "Nuevo León",
+    "20": "Oaxaca",
+    "21": "Puebla",
+    "22": "Querétaro",
+    "23": "Quintana Roo",
+    "24": "San Luis Potosí",
+    "25": "Sinaloa",
+    "26": "Sonora",
+    "27": "Tabasco",
+    "28": "Tamaulipas",
+    "29": "Tlaxcala",
+    "30": "Veracruz de Ignacio de la Llave",
+    "31": "Yucatán",
+    "32": "Zacatecas"
+  },
+  "fuentes": [
+    {
+      "nombre": "Infonavit · Programa de Vivienda para el Bienestar (metas municipales)",
+      "url": null
+    },
+    {
+      "nombre": "CONEVAL · Pobreza municipal 2020",
+      "url": "https://www.coneval.org.mx/Medicion/Paginas/Pobreza-municipio-2010-2020.aspx"
+    },
+    {
+      "nombre": "CONEVAL · Programas de cálculo y bases de datos MMP 2020 (ENIGH 2020)",
+      "url": "https://www.coneval.org.mx/Medicion/MP/Paginas/Programas_BD_2016-2020.aspx"
+    },
+    {
+      "nombre": "INEGI · ENIGH 2020 (nueva serie)",
+      "url": "https://www.inegi.org.mx/programas/enigh/nc/2020/"
+    },
+    {
+      "nombre": "INEGI · Censo de Población y Vivienda 2020 (ITER)",
+      "url": "https://www.inegi.org.mx/programas/ccpv/2020/"
+    },
+    {
+      "nombre": "INEGI · Marco Geoestadístico 2020",
+      "url": "https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=889463807469"
+    }
+  ]
+}
