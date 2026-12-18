@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+/* Paleta institucional (Pantone) como tokens de Tailwind v4:
+   genera utilidades bg-ink, text-guinda, border-gray, etc. */
+@theme {
+  --color-ink: #161a1d;
+  --color-gray: #98989a;
+  --color-guinda: #9b2247;
+  --color-guinda-dark: #611232;
+  --color-verde: #1e5b4f;
+  --color-verde-dark: #002f2a;
+  --color-oro: #a57f2c;
+  --color-arena: #e6d194;
+  --color-paper: #f7f7f5;
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root {
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Todas las cifras alineadas en columnas */
+body,
+table,
+.num {
+  font-variant-numeric: tabular-nums;
+}

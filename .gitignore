@@ -1,0 +1,24 @@
+# Node / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+*.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Datos crudos pesados (descargas oficiales): no se versionan.
+# Sí se versiona la salida normalizada del scraper del PVB.
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/pvb_municipios.csv
+!data/raw/pvb_unidades_raw.csv
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
